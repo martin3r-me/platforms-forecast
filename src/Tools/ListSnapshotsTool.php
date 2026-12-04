@@ -70,6 +70,20 @@ class ListSnapshotsTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'string', 'description' => 'Plan-uuid.'],
+                    'snapshots' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'version' => ['type' => 'integer'],
+                        'cells' => ['type' => 'integer', 'description' => 'Anzahl Zellen im Snapshot.'],
+                        'note' => ['type' => ['string', 'null']],
+                        'created_at' => ['type' => ['string', 'null'], 'description' => 'ISO8601.'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

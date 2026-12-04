@@ -96,6 +96,28 @@ class GetBreakdownTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'read',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'string', 'description' => 'Plan-uuid.'],
+                    'row_key' => ['type' => 'string'],
+                    'bucket_key' => ['type' => 'string'],
+                    'channel' => ['type' => 'string', 'description' => 'plan | actual.'],
+                    'is_broken_down' => ['type' => 'boolean'],
+                    'items' => ['type' => 'array', 'description' => 'Benannte Unterzeilen.', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer'],
+                        'label' => ['type' => 'string'],
+                        'value' => ['type' => 'number'],
+                        'ordinal' => ['type' => 'integer'],
+                    ]]],
+                    'sum' => ['type' => 'number', 'description' => 'Σ der Unterzeilen.'],
+                    'count' => ['type' => 'integer'],
+                    'reconciled' => ['type' => 'object', 'description' => 'Fertiger Zellwert {value, rest}.', 'properties' => [
+                        'value' => ['type' => 'number'],
+                        'rest' => ['type' => 'number'],
+                    ]],
+                ],
+            ],
         ];
     }
 }

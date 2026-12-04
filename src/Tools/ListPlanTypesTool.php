@@ -61,6 +61,23 @@ class ListPlanTypesTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan_types' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'key' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'description' => ['type' => ['string', 'null']],
+                        'rows' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                            'key' => ['type' => 'string'],
+                            'label' => ['type' => 'string'],
+                            'kind' => ['type' => 'string'],
+                        ]]],
+                        'plans_count' => ['type' => 'integer'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

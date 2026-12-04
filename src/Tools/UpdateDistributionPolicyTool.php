@@ -89,6 +89,6 @@ class UpdateDistributionPolicyTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'action', 'tags' => ['forecast', 'distribution_policy', 'update'], 'read_only' => false, 'requires_team' => true, 'risk_level' => 'write'];
+        return ['category' => 'action', 'tags' => ['forecast', 'distribution_policy', 'update'], 'read_only' => false, 'requires_team' => true, 'risk_level' => 'write', 'dry_run' => 'transactional'];
     }
 }

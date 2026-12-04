@@ -75,6 +75,36 @@ class PlanStatusTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'status', 'lock'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'status', 'lock'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                    ]],
+                    'lock' => ['type' => 'object', 'description' => 'Wirksame Sperr-Regel {policy, period_level, lead_days, grace_days}.'],
+                    'level' => ['type' => 'string'],
+                    'summary' => ['type' => 'object', 'description' => 'Anzahl Spalten je state.', 'properties' => [
+                        'open' => ['type' => 'integer'],
+                        'pending' => ['type' => 'integer'],
+                        'closed' => ['type' => 'integer'],
+                        'mixed' => ['type' => 'integer'],
+                    ]],
+                    'columns' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'bucket' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'state' => ['type' => 'string', 'description' => 'open|pending|closed|mixed.'],
+                        'days' => ['type' => ['integer', 'null'], 'description' => 'Tage bis Öffnen/Schließen.'],
+                    ]]],
+                ],
+            ],
+        ];
     }
 }

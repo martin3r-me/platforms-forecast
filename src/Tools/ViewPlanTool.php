@@ -130,6 +130,32 @@ class ViewPlanTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'view', 'read'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'view', 'read'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Reconciled Sicht (analyze). summary=true liefert stattdessen {plan, lock, level, columns, kpis, totals}.',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'description' => 'Plan-Kopf {uuid, name, version, is_master, role, plan_type, organization_entity_id}.'],
+                    'lock' => ['type' => 'object', 'description' => 'Wirksame Sperr-Regel {policy, period_level, lead_days, grace_days}.'],
+                    'level' => ['type' => 'string'],
+                    'container' => ['type' => 'string', 'description' => 'Container-Bucket der Ansicht.'],
+                    'columns' => ['type' => 'array', 'description' => 'Spalten/Buckets.', 'items' => ['type' => 'object', 'properties' => [
+                        'bucket' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'state' => ['type' => 'string', 'description' => 'open|pending|closed|mixed.'],
+                        'days' => ['type' => ['integer', 'null']],
+                    ]]],
+                    'rows' => ['type' => 'object', 'description' => 'Zeilen keyed by row_key. Je Zeile {key, label, kind, unit, unit_code, direction, section, is_formula, is_factor, non_additive, time_agg, agg, agg_label, expr, source_count, ref_plans, warnings, total, cells}; cells keyed by bucket {value, entered, mode, derived, effective, rest, state, empty}.'],
+                    'kpis' => ['type' => 'array', 'description' => 'Nur summary=true: erste 4 Zeilen {key, label, unit, total}.', 'items' => ['type' => 'object']],
+                    'totals' => ['type' => 'array', 'description' => 'Nur summary=true: Totals je Zeile {key, label, total}.', 'items' => ['type' => 'object']],
+                ],
+            ],
+        ];
     }
 }

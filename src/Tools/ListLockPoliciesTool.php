@@ -69,6 +69,23 @@ class ListLockPoliciesTool implements ToolContract, ToolMetadataContract
             'read_only' => true,
             'requires_team' => true,
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'effective_uuid' => ['type' => ['string', 'null'], 'description' => 'uuid der für das Team wirksamen Regel.'],
+                    'policies' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'period_level' => ['type' => 'string'],
+                        'lead_days' => ['type' => 'integer'],
+                        'grace_days' => ['type' => 'integer'],
+                        'freeze_past' => ['type' => 'boolean'],
+                        'is_default' => ['type' => 'boolean'],
+                        'scope' => ['type' => 'string', 'description' => 'team | global.'],
+                        'effective' => ['type' => 'boolean'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

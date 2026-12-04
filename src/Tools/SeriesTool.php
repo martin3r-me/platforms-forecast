@@ -96,6 +96,39 @@ class SeriesTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'series', 'trend'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'series', 'trend'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                    ]],
+                    'row' => ['type' => 'object', 'properties' => [
+                        'key' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'unit' => ['type' => ['string', 'null']],
+                        'is_formula' => ['type' => 'boolean'],
+                    ]],
+                    'level' => ['type' => 'string'],
+                    'sum' => ['type' => 'number', 'description' => 'Σ der Reihe.'],
+                    'points' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'bucket' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'value' => ['type' => ['number', 'null']],
+                        'state' => ['type' => ['string', 'null']],
+                        'delta' => ['type' => ['number', 'null'], 'description' => 'Δ zur Vorperiode.'],
+                        'pct' => ['type' => ['number', 'null'], 'description' => '% zur Vorperiode.'],
+                        'share' => ['type' => ['number', 'null'], 'description' => 'Anteil an der Reihen-Summe (%).'],
+                    ]]],
+                ],
+            ],
+        ];
     }
 }

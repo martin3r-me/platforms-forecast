@@ -119,6 +119,7 @@ class SetCellsTool implements ToolContract, ToolMetadataContract
             'read_only' => false,
             'requires_team' => true,
             'risk_level' => 'write',
+            'dry_run' => 'transactional',
         ];
     }
 }

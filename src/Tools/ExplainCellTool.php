@@ -139,6 +139,35 @@ class ExplainCellTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'explain', 'analysis'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'explain', 'analysis'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                    ]],
+                    'bucket' => ['type' => 'string'],
+                    'explanation' => ['type' => 'object', 'description' => 'Rekursiver Rechenbaum.', 'properties' => [
+                        'row' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'value' => ['type' => ['number', 'null']],
+                        'unit' => ['type' => ['string', 'null']],
+                        'kind' => ['type' => 'string', 'description' => 'input | formula.'],
+                        'origin' => ['type' => 'string', 'description' => 'Nur input: eingegeben | abgeleitet (Kinder/Detail) | leer/verteilt.'],
+                        'entered' => ['type' => 'boolean', 'description' => 'Nur input.'],
+                        'agg' => ['type' => ['string', 'null'], 'description' => 'Nur formula: Aggregation.'],
+                        'agg_label' => ['type' => ['string', 'null'], 'description' => 'Nur formula.'],
+                        'operands' => ['type' => 'array', 'description' => 'Nur formula: speisende Zeilen (rekursiv), je {row, label, value, direction, weight} bzw. Teilbaum.', 'items' => ['type' => 'object']],
+                    ]],
+                ],
+            ],
+        ];
     }
 }

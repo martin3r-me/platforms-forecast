@@ -69,6 +69,27 @@ class CheckCellEditableTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'cell', 'editable', 'gate'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'cell', 'editable', 'gate'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                    ]],
+                    'row_key' => ['type' => 'string'],
+                    'bucket_key' => ['type' => 'string'],
+                    'editable' => ['type' => 'boolean', 'description' => 'Darf die Zelle jetzt (in der UI) geschrieben werden?'],
+                    'state' => ['type' => 'string', 'description' => 'open|computed|derived|locked|breakdown|actual|spread|unknown.'],
+                    'reason' => ['type' => ['string', 'null'], 'description' => 'Grund, falls nicht editierbar.'],
+                ],
+            ],
+        ];
     }
 }

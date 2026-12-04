@@ -89,6 +89,27 @@ class GetPlanTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Mit plan: reconciled Detail-Sicht. Ohne plan: {plans:[...]}.',
+                'properties' => [
+                    'plans' => ['type' => 'array', 'description' => 'Listen-Modus (ohne plan).', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'plan_type_id' => ['type' => 'integer'],
+                        'organization_entity_id' => ['type' => ['integer', 'null']],
+                        'org_mode' => ['type' => ['string', 'null']],
+                        'version' => ['type' => 'integer'],
+                        'parent_plan' => ['type' => ['string', 'null'], 'description' => 'uuid des Eltern-Plans.'],
+                    ]]],
+                    'plan' => ['type' => 'object', 'description' => 'Detail-Modus: Plan-Kopf (uuid, name, version, organization_entity_id, org_mode, …).'],
+                    'rows' => ['type' => 'object', 'description' => 'Detail-Modus: Zeilen keyed by row_key; je Zeile cells{bucket:{value, rest, entered, mode, derived, …}}.'],
+                    'rowInfo' => ['type' => 'object', 'description' => 'Detail-Modus: Metainfos je Zeile.'],
+                    'totals' => ['type' => 'object', 'description' => 'Detail-Modus: Total je row_key.'],
+                    'parent_plan' => ['type' => ['string', 'null'], 'description' => 'Detail-Modus: uuid des Eltern-Plans.'],
+                    'children' => ['type' => 'array', 'description' => 'Detail-Modus: Kind-Pläne {uuid, name}.', 'items' => ['type' => 'object']],
+                ],
+            ],
         ];
     }
 }

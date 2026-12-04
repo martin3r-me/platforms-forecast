@@ -146,6 +146,37 @@ class ComparePlanTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'compare', 'analysis'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'compare', 'analysis'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Form hängt vom mode ab (plan|children|time).',
+                'properties' => [
+                    'mode' => ['type' => 'string', 'description' => 'plan | children | time.'],
+                    'a' => ['type' => 'object', 'description' => 'mode=plan: Basis-Plan {uuid, name}.'],
+                    'b' => ['type' => 'object', 'description' => 'mode=plan: Vergleichs-Plan {uuid, name}.'],
+                    'parent' => ['type' => 'object', 'description' => 'mode=children: Ordner-Plan {uuid, name}.'],
+                    'plan' => ['type' => 'object', 'description' => 'mode=time: Plan {uuid, name}.'],
+                    'level' => ['type' => 'string', 'description' => 'mode=time: year|quarter|month|day.'],
+                    'rows' => ['type' => 'array', 'description' => 'Zeilenvergleich; Item-Form je mode.', 'items' => ['type' => 'object', 'properties' => [
+                        'row' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'unit' => ['type' => ['string', 'null']],
+                        'a' => ['type' => 'number', 'description' => 'mode=plan: Wert A (Total).'],
+                        'b' => ['type' => 'number', 'description' => 'mode=plan: Wert B (Total).'],
+                        'abs' => ['type' => 'number', 'description' => 'mode=plan: Δ absolut.'],
+                        'pct' => ['type' => ['number', 'null'], 'description' => 'mode=plan: Δ in %.'],
+                        'consolidated' => ['type' => 'number', 'description' => 'mode=children: konsolidiertes Ordner-Total.'],
+                        'children' => ['type' => 'array', 'description' => 'mode=children: je Kind {uuid, name, total}.', 'items' => ['type' => 'object']],
+                        'series' => ['type' => 'array', 'description' => 'mode=time: je Bucket {bucket, label, value, delta, pct}.', 'items' => ['type' => 'object']],
+                    ]]],
+                ],
+            ],
+        ];
     }
 }

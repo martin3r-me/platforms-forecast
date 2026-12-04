@@ -95,6 +95,38 @@ class HistoryTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'history', 'ledger'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'history', 'ledger'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'version' => ['type' => 'integer'],
+                    ]],
+                    'note' => ['type' => 'string'],
+                    'count' => ['type' => 'integer'],
+                    'events' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'version' => ['type' => 'integer'],
+                        'op' => ['type' => 'string', 'description' => 'set | clear.'],
+                        'row' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                        'bucket' => ['type' => 'string'],
+                        'old_value' => ['type' => ['number', 'null']],
+                        'new_value' => ['type' => ['number', 'null']],
+                        'mode' => ['type' => ['string', 'null']],
+                        'user_id' => ['type' => ['integer', 'null']],
+                        'at' => ['type' => ['string', 'null'], 'description' => 'ISO8601.'],
+                        'settled' => ['type' => 'boolean', 'description' => 'false = noch im 30-s-Settle-Fenster (rückgängig möglich).'],
+                    ]]],
+                ],
+            ],
+        ];
     }
 }

@@ -73,6 +73,17 @@ class RollupTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'safe',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'org_entity_id' => ['type' => 'integer'],
+                    'row_key' => ['type' => 'string'],
+                    'bucket_key' => ['type' => 'string'],
+                    'value' => ['type' => 'number', 'description' => 'Aufgerollter Wert über den Org-Teilbaum.'],
+                    'rest' => ['type' => 'number', 'description' => 'Noch nicht verplanter Rest.'],
+                    'contributors' => ['type' => 'integer', 'description' => 'Anzahl beitragender Knoten/Pläne.'],
+                ],
+            ],
         ];
     }
 }

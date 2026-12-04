@@ -62,6 +62,19 @@ class ListDistributionPoliciesTool implements ToolContract, ToolMetadataContract
             'read_only' => true,
             'requires_team' => true,
             'risk_level' => 'read',
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'policies' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'key' => ['type' => 'string', 'description' => 'even | seasonal.'],
+                        'weights' => ['type' => ['array', 'null'], 'description' => '12 Monatsgewichte (nur seasonal).', 'items' => ['type' => 'number']],
+                        'is_default' => ['type' => 'boolean'],
+                        'scope' => ['type' => 'string', 'description' => 'team | global.'],
+                    ]]],
+                ],
+            ],
         ];
     }
 }

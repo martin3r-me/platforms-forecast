@@ -111,6 +111,32 @@ class ScanPlanTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'scan', 'audit'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'scan', 'audit'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'plan' => ['type' => 'object', 'description' => 'Plan-Kopf (uuid, name, version, is_master, role, …).'],
+                    'level' => ['type' => 'string'],
+                    'summary' => ['type' => 'object', 'description' => 'Anzahl Treffer je Prüfung.', 'properties' => [
+                        'empty_open' => ['type' => 'integer'],
+                        'open_rest' => ['type' => 'integer'],
+                        'warnings' => ['type' => 'integer'],
+                        'non_additive_master' => ['type' => 'integer'],
+                    ]],
+                    'findings' => ['type' => 'object', 'description' => 'Je aktivierter Prüfung eine Liste (nicht aktivierte fehlen).', 'properties' => [
+                        'empty_open' => ['type' => 'array', 'description' => 'Leere offene Zellen {row, label, bucket, bucket_label}.', 'items' => ['type' => 'object']],
+                        'open_rest' => ['type' => 'array', 'description' => 'Offener Rest {row, label, bucket, bucket_label, rest, value}.', 'items' => ['type' => 'object']],
+                        'warnings' => ['type' => 'array', 'description' => 'Konsolidierungs-Warnungen {row, label, warnings}.', 'items' => ['type' => 'object']],
+                        'non_additive_master' => ['type' => 'array', 'description' => 'Faktoren/Quoten am Ordner leer {row, label, unit}.', 'items' => ['type' => 'object']],
+                    ]],
+                ],
+            ],
+        ];
     }
 }

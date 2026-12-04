@@ -111,6 +111,34 @@ class StructureTool implements ToolContract, ToolMetadataContract
 
     public function getMetadata(): array
     {
-        return ['category' => 'query', 'tags' => ['forecast', 'structure', 'tree'], 'read_only' => true, 'requires_team' => true, 'risk_level' => 'read', 'idempotent' => true];
+        return [
+            'category' => 'query',
+            'tags' => ['forecast', 'structure', 'tree'],
+            'read_only' => true,
+            'requires_team' => true,
+            'risk_level' => 'read',
+            'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'description' => 'Mit plan: {ancestors, tree}. Ohne plan: {roots}.',
+                'properties' => [
+                    'ancestors' => ['type' => 'array', 'description' => 'Ahnen-Pfad (nur mit plan).', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                    ]]],
+                    'tree' => ['type' => 'object', 'description' => 'Teilbaum-Wurzel (nur mit plan); gleiche Knoten-Form wie roots[].'],
+                    'roots' => ['type' => 'array', 'description' => 'Wurzel-Knoten (ohne plan).', 'items' => ['type' => 'object', 'properties' => [
+                        'uuid' => ['type' => 'string'],
+                        'name' => ['type' => 'string'],
+                        'role' => ['type' => 'string', 'description' => 'ordner | blatt.'],
+                        'plan_type' => ['type' => ['string', 'null']],
+                        'version' => ['type' => 'integer'],
+                        'organization_entity_id' => ['type' => ['integer', 'null']],
+                        'drill_sources' => ['type' => 'array', 'description' => 'Pläne, aus denen Formelzeilen gespeist werden {uuid, name}.', 'items' => ['type' => 'object']],
+                        'children' => ['type' => 'array', 'description' => 'Rekursiv dieselbe Knoten-Form.', 'items' => ['type' => 'object']],
+                    ]]],
+                ],
+            ],
+        ];
     }
 }

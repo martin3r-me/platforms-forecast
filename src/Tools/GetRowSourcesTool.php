@@ -132,6 +132,28 @@ class GetRowSourcesTool implements ToolContract, ToolMetadataContract
             'requires_team' => true,
             'risk_level' => 'read',
             'idempotent' => true,
+            'output_schema' => [
+                'type' => 'object',
+                'properties' => [
+                    'row_key' => ['type' => 'string'],
+                    'scope' => ['type' => 'string', 'description' => 'instance | type.'],
+                    'row' => ['type' => 'object', 'properties' => [
+                        'kind' => ['type' => 'string'],
+                        'label' => ['type' => 'string'],
+                    ]],
+                    'has_cross_plan' => ['type' => 'boolean'],
+                    'sources' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'id' => ['type' => 'integer'],
+                        'source_plan_id' => ['type' => ['integer', 'null']],
+                        'source_plan_uuid' => ['type' => ['string', 'null'], 'description' => 'null = Quelle in derselben Planung.'],
+                        'source_plan_name' => ['type' => ['string', 'null']],
+                        'row_key' => ['type' => 'string'],
+                        'weight' => ['type' => 'number'],
+                        'sort_order' => ['type' => 'integer'],
+                    ]]],
+                    'count' => ['type' => 'integer'],
+                ],
+            ],
         ];
     }
 }
